@@ -78,7 +78,7 @@ async def main():
 
         # Command the drone to move up in NED coordinate system at 1 m/s for 4 seconds
         move_up_task = await drone.move_by_velocity_async(
-            v_north=0.0, v_east=0.0, v_down=-1.0, duration=4.0
+            v_north=0.0, v_east=0.0, v_down=-2.0, duration=10.0
         )
         projectairsim_log().info("Move-Up invoked")
 
@@ -87,9 +87,33 @@ async def main():
 
         # ------------------------------------------------------------------------------
 
+        # Command the drone to move east in NED coordinate system at 1 m/s for 4 seconds
+        move_east_task = await drone.move_by_velocity_async(
+            v_north=0.0, v_east=3.0, v_down=0.0, duration=10.0
+        )
+        projectairsim_log().info("Move-East invoked")
+
+        await move_east_task
+        projectairsim_log().info("Move-East completed")
+        
+
+        # ------------------------------------------------------------------------------
+
+        # Command the drone to move north in NED coordinate system at 1 m/s for 4 seconds
+        move_north_task = await drone.move_by_velocity_async(
+            v_north=3.0, v_east=0.0, v_down=0.0, duration=10.0
+        )
+        projectairsim_log().info("Move-North invoked")
+
+        await move_north_task
+        projectairsim_log().info("Move-North completed")
+        
+
+        # ------------------------------------------------------------------------------
+
         # Command the Drone to move down in NED coordinate system at 1 m/s for 4 seconds
         move_down_task = await drone.move_by_velocity_async(
-            v_north=0.0, v_east=0.0, v_down=1.0, duration=4.0
+            v_north=0.0, v_east=0.0, v_down=2.0, duration=10.0
         )  # schedule an async task to start the command
         projectairsim_log().info("Move-Down invoked")
 
