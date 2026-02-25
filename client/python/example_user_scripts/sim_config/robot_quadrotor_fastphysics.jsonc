@@ -475,20 +475,38 @@
     {
       "id": "GPS",
       "type": "gps",
-      "enabled": false,
-      "parent-link": "Frame"
+      "enabled": true,
+      "parent-link": "Frame",
+      "eph-time-constant": 0.9,
+      "epv-time-constant": 0.9,
+      "eph-initial": 100,
+      "epv-initial": 100,
+      "eph-final": 0.1,
+      "epv-final": 0.1,
+      "eph-min_3d": 3.0,
+      "eph-min_2d": 4.0
     },
     {
       "id": "Barometer",
       "type": "barometer",
-      "enabled": false,
-      "parent-link": "Frame"
+      "enabled": true,
+      "parent-link": "Frame",
+      "qnh": 1013.250,
+      "pressure-factor-sigma": 0.001825,
+      "pressure-factor-tau": 3600,
+      "uncorrelated-noise-sigma": 2.7,
+      "update-latency": 0,
+      "update-frequency": 50,
+      "startup-delay": 0
     },
     {
       "id": "Magnetometer",
       "type": "magnetometer",
-      "enabled": false,
-      "parent-link": "Frame"
+      "enabled": true,
+      "parent-link": "Frame",
+      "scale-factor": 1,
+      "noise-sigma": "0.005 0.005 0.005", // 5 mgauss as per LSM303D spec-sheet
+      "noise-bias": "0.0 0.0 0.0" // no offset as per specsheet (zero gauss level)
     }
   ]
 }
